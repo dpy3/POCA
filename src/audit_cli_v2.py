@@ -220,10 +220,23 @@ def evaluate(record):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("record", type=Path)
+    parser.add_argument("record", type=Path,
+                        help="JSON record object or an array of record objects")
+    parser.add_argument("-o", "--output", type=Path,
+                        help="optional output JSON path; stdout is used when omitted")
     args = parser.parse_args()
-    record = json.loads(args.record.read_text(encoding="utf-8"))
-    print(json.dumps(evaluate(record), indent=2, sort_keys=True))
+    payload = json.loads(args.record.read_text(encoding="utf-8"))
+    if isinstance(payload, list):
+        result = [evaluate(record) for record in payload]
+    elif isinstance(payload, dict):
+        result = evaluate(payload)
+    else:
+        raise ValueError("input JSON must be a record object or an array of record objects")
+    rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        args.output.write_text(rendered, encoding="utf-8")
+    else:
+        print(rendered, end="")
 
 
 if __name__ == "__main__":
