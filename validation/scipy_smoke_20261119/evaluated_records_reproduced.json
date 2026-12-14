@@ -1,0 +1,133 @@
+[
+  {
+    "blocked_by": [
+      {
+        "condition": "L3",
+        "status": "INDETERMINATE"
+      },
+      {
+        "condition": "L4",
+        "status": "NOT_TESTED"
+      },
+      {
+        "condition": "L5",
+        "status": "NOT_TESTED"
+      },
+      {
+        "condition": "VO",
+        "status": "NOT_TESTED"
+      },
+      {
+        "condition": "VR",
+        "status": "NOT_TESTED"
+      }
+    ],
+    "blocked_promotion_cases": [
+      "L2"
+    ],
+    "case_id": "scipy-smoke-20261119:scipy-smoke-logged",
+    "claim_frontier": [
+      "L1"
+    ],
+    "control_claim_admissible": false,
+    "effective_claim_status": {
+      "L0": "PASS",
+      "L1": "PASS",
+      "L2": "BLOCKED_BY_UPSTREAM",
+      "L3": "BLOCKED_BY_UPSTREAM",
+      "L4": "BLOCKED_BY_UPSTREAM",
+      "L5": "BLOCKED_BY_UPSTREAM",
+      "VO": "NOT_TESTED",
+      "VR": "NOT_TESTED"
+    },
+    "execution_claim_admissible": false,
+    "graph": {
+      "edges": [
+        [
+          "L0",
+          "L1"
+        ],
+        [
+          "L0",
+          "L2"
+        ],
+        [
+          "VO",
+          "L2"
+        ],
+        [
+          "L0",
+          "L3"
+        ],
+        [
+          "VO",
+          "L3"
+        ],
+        [
+          "L0",
+          "L4"
+        ],
+        [
+          "L1",
+          "L4"
+        ],
+        [
+          "L2",
+          "L4"
+        ],
+        [
+          "L3",
+          "L4"
+        ],
+        [
+          "L4",
+          "L5"
+        ]
+      ],
+      "nodes": {
+        "L0": "execution_feasibility",
+        "L1": "result_provenance",
+        "L2": "evaluator_boundary_budget_identity",
+        "L3": "evaluated_candidate_lineage",
+        "L4": "control_comparability",
+        "L5": "incremental_value",
+        "VO": "observer_non_interference",
+        "VR": "replay_validity"
+      }
+    },
+    "incremental_value_claim_admissible": false,
+    "local_status": {
+      "L0": "PASS",
+      "L1": "PASS",
+      "L2": "PASS",
+      "L3": "INDETERMINATE",
+      "L4": "NOT_TESTED",
+      "L5": "NOT_TESTED",
+      "VO": "NOT_TESTED",
+      "VR": "NOT_TESTED"
+    },
+    "minimal_blockers": {
+      "L2": [
+        "VO"
+      ],
+      "L3": [
+        "VO"
+      ],
+      "L4": [
+        "VO"
+      ],
+      "L5": [
+        "VO"
+      ]
+    },
+    "protocol_properties": {
+      "blocking_monotonicity": true,
+      "evidence_conservation": true,
+      "idempotence": true,
+      "versioned_repair_record": {
+        "case_id_versioned": false,
+        "required": true
+      }
+    }
+  }
+]
