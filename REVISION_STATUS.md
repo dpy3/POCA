@@ -1,45 +1,19 @@
-# POCA v0.2.5 release-candidate status
+# POCA v0.2.6 maintenance scope
 
-Updated: 2026-12-03
-State: POCA v0.2.5 local release candidate; public tag not yet created. This candidate inherits the correction the supplied FSDC L/T/R L5 status to INDETERMINATE because no prespecified value decision rule is preserved in the accompanying materials; the verifier core and algorithm code are unchanged; backward-compatible batch JSON input/output was added in v0.2.4. No optimizer, experimental result, or verifier rule changed; only the supplied evidence classification was corrected. The selected reuse licence for author-generated records is CC BY 4.0; no separate data DOI is included in this package.
+## Version relationship
 
-This tree is based on the public v0.2.1 release. The v0.2.1, v0.2.0, and v0.1.1 tags remain unchanged as earlier releases and baselines.
+This documentation and packaging revision is based on [POCA v0.2.5](https://github.com/dpy3/POCA/tree/v0.2.5), commit `e240935a4893b1bf2880ffd443fb9b3db7348160`. A version label in this file identifies the intended file set; it does not attest to publication or a fresh-clone test. Consult the repository tags for public availability.
 
-## Completed and checked
+The [Zenodo data record](https://doi.org/10.5281/zenodo.25182627) is the v0.2.5 research dataset. Its DOI is not a software DOI. Author-generated data are covered by [CC BY 4.0](DATA_LICENSE.txt), author-owned software and documentation by [MIT](LICENSE.txt). Third-party source archives are excluded.
 
-- The verifier specification, input schemas, and six hash vectors are present and parse; all six SHA-256 values were recalculated from normalized bytes.
-- src/verify_evidence.py implements declared-artifact hash checks, result-row identifier association, campaign-wide run-ID coverage checks, wrapper-call reconciliation, and conversion to the existing POCA audit-record format. Its report preserves local and effective statuses.
-- Missing parseable evidence is distinguished from observed mismatch: a missing results-file path and a results row with no run_id produce INDETERMINATE; a changed artifact hash and undeclared or duplicate campaign run IDs produce FAIL. A synchronized artifact-plus-manifest rewrite still passes declared consistency, as intended; the report states that this is not authentication or proof of execution provenance.
-- The full local unit suite passed: 36 tests, including all 13 inherited evaluator tests.
-- The pinned SciPy 1.16.2 smoke test passed on Python 3.13.7: logging-off/on outputs and RNG states matched; wrapper count and nfev were both 48. Local statuses were identity/budget/runnability PASS, path INDETERMINATE, and effective L3 BLOCKED_BY_UPSTREAM. This is one software-integration case, not a performance result or full candidate trace.
-- The release manifest covers 70 files using text-lf-v1 or binary-exact-v1 hashes; byte-size values refer to the canonical bytes actually hashed. The manifest excludes itself.
-- This status file records release checks before public tag. It does not claim that a public GitHub v0.2.5 tag or a fresh GitHub clone has been verified; those release checks remain pending.
-- The companion manuscript candidate targets v0.2.5; the public tag and final PDF must be checked together before submission. No optimizer, result, or verification rule was changed in this patch.
-- Highlights.txt has five manuscript-aligned statements, each within 85 characters.
-- DATA_AVAILABILITY_REVIEW.md inventories the bundled data. The user selected CC BY 4.0 for author-generated data; no separate data repository or DOI has been created, and the final coauthor rights review remains pending.
+## Changes since v0.2.5
 
-## Release artifacts
+- Documents the two-stage CLI, adapter inputs, custom graphs and interpretation of legacy labels. Distinguishes the runner comparison from a requested observer check.
+- Separates archived-file verification from the optional live integration and supplies dependency pins for new runs. The original NumPy version was not recorded.
+- Clarifies the archived figure sources and the scope of the v1 verifier contract. Updates the file inventory and removes obsolete publication and submission checklists.
 
-- Verifier specification: spec/verify_v1.md and the three verifier JSON contracts in spec/.
-- Implementation and tests: src/verify_evidence.py, src/test_verify_evidence.py.
-- SciPy smoke adapter and protocol: src/run_scipy_smoke.py and validation/SCIPY_SMOKE_PROTOCOL_20261119.md.
-- Canonical smoke output: validation/scipy_smoke_20261119/.
-- Release manifest: RELEASE_MANIFEST.txt; earlier manifests are preserved for provenance.
-- Clean-extraction verification is retained outside the package in the parent QA folder.
+The implementation, tests, machine-readable contracts, examples, validation data and figure assets are unchanged from the baseline. The 36 unit tests and the archived example are not new experiments. The example shows a local budget PASS blocked by VO under the supplied policy. The FSDC L/T/R incremental-value label remains INDETERMINATE: the supplied case records lack a prespecified decision rule.
 
-## Remaining gates
+## Checking a copy
 
-1. The authors must review the final code, manuscript claims, AI-assistance disclosure, author order, affiliations, funding, conflict statement, and CRediT roles.
-2. Complete DATA_AVAILABILITY_REVIEW.md: confirm all coauthors approve CC BY 4.0 for the included author-generated records, check whether additional raw logs/configurations exist, and verify whether the selected journal requires a separate DOI-backed data record. Third-party source archives remain excluded.
-3. Before submission, authors must confirm C1-C3, author metadata, data rights, and declarations against the public v0.2.5 tag; do not imply that a separate data DOI exists.
-4. After publication, keep the GitHub release tag, manifest, README, software citation, and manuscript C1-C3 synchronized. Data records should be linked using the persistent identifier selected by the authors.
-
-## Claim boundary
-
-The verifier checks consistency among declared files, row identifiers, and calls visible at the objective wrapper. It does not authenticate the manifest, show that a declared source generated a result, prevent unlogged calls, verify optimizer correctness, or reconstruct candidate acceptance. For the tested SciPy interface, candidate path remains INDETERMINATE.
-
-- Batch CLI smoke: the Verifier JSON array was evaluated into an array of reports; local VO remained NOT_TESTED, so L2-L5 were correctly BLOCKED_BY_UPSTREAM with VO as the minimal blocker.
-
-
-- v0.2.4 synchronized the published figure masters and PDF exports with the manuscript. The v0.2.5 candidate increases Figure 2/4 text size and embeds searchable text; Figure 4 caption documents its log scale and 2-byte empty trace. No algorithm, verifier rule, or experimental record changed.
-- VO interpretation is explicit: the runner-level paired logging comparison passed, but the manifest did not request the observer check; the audit record therefore retains VO=NOT_TESTED and the default graph blocks dependent claims.
+Use [the README](README.md) for commands and expected statuses. [RELEASE_MANIFEST.txt](RELEASE_MANIFEST.txt) covers tracked files other than itself. Compare the listed canonical sizes and SHA-256 values with the files in the copy under review. The older baseline manifest is historical, not the inventory for this tree. Matching a manifest does not authenticate its origin.

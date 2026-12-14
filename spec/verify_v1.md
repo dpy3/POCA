@@ -1,6 +1,6 @@
 # POCA evidence verification v1.0
 
-**Status:** release specification for the v0.2.2 patch release, 2026-11-20. This specification describes the implemented v1 verifier boundary; it is not a performance claim.
+**Scope:** v1 verifier contract, originally documented for v0.2.2 on 2026-11-20. This is an interface version, not the distribution version. See [maintenance scope](../REVISION_STATUS.md).
 
 ## Purpose and boundary
 
@@ -18,7 +18,7 @@ The JSON Schema describes a complete, conforming manifest. The verifier also han
 
 The manifest run list defines the campaign scope. Result rows and call records carrying this campaign_id but using a run_id absent from the manifest produce a campaign-level FAIL. A campaign row with a missing run_id produces INDETERMINATE coverage. Duplicate campaign run IDs across result files are reported as a campaign-level FAIL as well as against any affected declared run. These checks identify declaration/record mismatches; they do not prove that the supplied campaign is complete relative to an external experiment log.
 
-All artifact paths are relative to the package root, use forward slashes, and must not resolve outside that root. Version 1.0 lists files individually; directory paths, symlinks, and implicit recursive inclusion are rejected. The manifest itself is excluded from its own artifact list to avoid self-reference.
+All artifact paths are relative to the directory containing the manifest, use forward slashes, and must not resolve outside that directory. Version 1.0 lists files individually; directory paths, symlinks, and implicit recursive inclusion are rejected. The manifest itself is excluded from its own artifact list to avoid self-reference.
 
 Each artifact entry contains a relative path, role, hash_mode, and expected SHA-256. The source, runner, configuration, results CSV, and call log are separate declared artifacts. The report records each check and the exact artifact or row examined.
 
@@ -67,7 +67,11 @@ Each check returns one of the following statuses with a reason code and evidence
 - INDETERMINATE: the check was requested, but required evidence is missing or incomplete.
 - NOT_TESTED: the adapter or protocol did not request or implement that check.
 
-For a SciPy run using only public hooks, the path status is INDETERMINATE when candidate-path verification was requested but per-candidate selection is not exposed; it must never be inferred from population differences. Replay and observer non-interference remain NOT_TESTED unless separately evaluated using a paired protocol. Control comparability and incremental value are NOT_TESTED by this verifier.
+The v1 Verifier sets path, observer and replay individually to INDETERMINATE when requested and NOT_TESTED otherwise. A paired comparison in a separate runner does not change these fields. Control comparability and incremental value are NOT_TESTED. In the archived SciPy case no individual selection decisions were logged; do not infer them from changes in the population.
+
+In the legacy graph descriptions, L1 (`result_provenance`, field `identity`) refers to declared source/result consistency. L3 (`evaluated_candidate_lineage`, field `path`) refers to the supplied evaluated-candidate path, not a trace reconstructed by the Verifier. An adapter supplying its own judgments directly to the Evaluator is responsible for their evidence.
+
+**Evaluator terminology correction.** In the inherited record description, read “closest” in `claim_rule.minimal_blockers` as upstream-minimal, not nearest to the target. For each blocked target retain the locally nonpassing ancestors that have no locally nonpassing ancestor. Incomparable blockers can coexist. The set identifies where to investigate first, not a sufficient repair set. See `src/audit_cli_v2.py` (`_minimal_blockers`) and `test_redundant_blocker_is_removed` in `src/test_audit_cli_v2.py`.
 
 ## SciPy adapter scope
 
@@ -96,7 +100,7 @@ Faults count as held-out only if an independent person freezes their specificati
 
 ## Release and manuscript rules
 
-The v0.2.1 package remains unchanged as the preceding release, and the v0.1.1 package remains the earlier baseline. The v0.2.2 tag identifies the source tree, clean-clone tests, manifests, and documentation checked for this patch release. This release status does not imply optimizer performance or authenticated provenance.
+The 13 inherited tests above are the original Evaluator subset. See [the README](../README.md) for the full test inventory and the distinction between archived-file checks and a new integration run.
 
 The paper may describe only implemented checks and observed results. Use phrases such as manifest consistency, row-identifier association, and wrapper-call reconciliation. Do not use result-row binding, authenticated provenance, anti-tamper verification, complete candidate tracing, or causal attribution for v1.0.
 

@@ -1,0 +1,4 @@
+# Optional live smoke only; Python 3.13.7. No dependencies for archived CLI checks.
+# NumPy is pinned for prospective runs; the archived run did not record its version.
+numpy==2.3.3
+scipy==1.16.2
